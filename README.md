@@ -1,4 +1,3 @@
-
 # Gunja Kumari | Developer Portfolio
 
 Welcome to my personal portfolio repository!
@@ -7,7 +6,7 @@ I'm Gunja Kumari, interested in Java Backend Development and Full-Stack Developm
 
 ## 🌐 Live Portfolio
 
-### [🚀 Click Here to View My Portfolio]((https://my-portfolio-wzuj.onrender.com/))
+### [🚀 Click Here to View My Portfolio](https://my-portfolio-wzuj.onrender.com/)
 
 ## 💻 Tech Stack
 
