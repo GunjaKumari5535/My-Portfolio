@@ -1,68 +1,839 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Gunja Kumari | Portfolio</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="description" content="Gunja Kumari's portfolio – software developer interested in Java, Spring Boot and full-stack development." />
+  <title>Gunja Kumari | Software Developer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #080d1b;
+      --surface: #10182b;
+      --surface-2: #151f35;
+      --text: #f1f5ff;
+      --muted: #a2aec5;
+      --primary: #718cff;
+      --secondary: #9b79ff;
+      --border: rgba(255,255,255,.09);
+      --shadow: 0 18px 55px rgba(0,0,0,.2);
+    }
+
+    body.light {
+      --bg: #f5f7ff;
+      --surface: #ffffff;
+      --surface-2: #edf1ff;
+      --text: #17213a;
+      --muted: #64708a;
+      --primary: #4e68e8;
+      --secondary: #8558e8;
+      --border: rgba(20,35,70,.1);
+      --shadow: 0 18px 55px rgba(30,50,100,.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background .3s, color .3s;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-content {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font: 700 1.45rem 'Space Grotesk', sans-serif;
+      letter-spacing: -.7px;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: .92rem;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .theme-btn, .menu-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 13px;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    .hero {
+      min-height: 610px;
+      display: flex;
+      align-items: center;
+      padding: 90px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 430px;
+      height: 430px;
+      right: -100px;
+      top: 60px;
+      background: radial-gradient(circle, rgba(113,140,255,.2), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 780px;
+      position: relative;
+    }
+
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 14px;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      color: var(--muted);
+      font-size: .85rem;
+      margin-bottom: 25px;
+      background: var(--surface);
+    }
+
+    .availability span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #42d99a;
+      box-shadow: 0 0 12px #42d99a;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      line-height: 1.2;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5.4rem);
+      letter-spacing: -3px;
+      margin-bottom: 16px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(100deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero h2 {
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: transform .2s, opacity .2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      opacity: .9;
+    }
+
+    .btn-primary {
+      color: white;
+      background: linear-gradient(110deg, #607ff5, #9569ec);
+      box-shadow: 0 8px 25px rgba(105,125,245,.22);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    section {
+      padding: 85px 0;
+      scroll-margin-top: 75px;
+    }
+
+    .section-heading {
+      margin-bottom: 38px;
+    }
+
+    .eyebrow {
+      color: var(--primary);
+      text-transform: uppercase;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      letter-spacing: -1px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin-top: 12px;
+      max-width: 620px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 25px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 15px;
+    }
+
+    .about-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight-card {
+      background: linear-gradient(145deg, rgba(113,140,255,.14), rgba(155,121,255,.08));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .highlight-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+
+    .highlight-card p {
+      color: var(--muted);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .skill-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 18px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .skill-tags span {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: .85rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .project-card {
+      transition: transform .25s, border-color .25s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(113,140,255,.55);
+    }
+
+    .project-number {
+      color: var(--primary);
+      font: 700 .9rem 'Space Grotesk', sans-serif;
+      margin-bottom: 18px;
+    }
+
+    .project-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .project-link {
+      color: var(--primary);
+      font-weight: 600;
+      display: inline-block;
+      margin-top: 18px;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    .experience-card {
+      display: flex;
+      justify-content: space-between;
+      gap: 25px;
+      align-items: flex-start;
+    }
+
+    .experience-card h3 {
+      margin-bottom: 8px;
+    }
+
+    .experience-card p {
+      color: var(--muted);
+    }
+
+    .date {
+      color: var(--primary);
+      white-space: nowrap;
+      font-size: .9rem;
+      font-weight: 600;
+    }
+
+    .contact-box {
+      text-align: center;
+      padding: 55px 25px;
+      background: linear-gradient(135deg, rgba(113,140,255,.13), rgba(155,121,255,.1));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+
+    .contact-box h2 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 15px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      margin: 0 auto 25px;
+      max-width: 550px;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .social-links a {
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 9px;
+      padding: 9px 15px;
+      font-size: .9rem;
+      transition: color .2s, border-color .2s;
+    }
+
+    .social-links a:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 25px 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: .88rem;
+    }
+
+    #scrollTop {
+      position: fixed;
+      right: 25px;
+      bottom: 25px;
+      width: 45px;
+      height: 45px;
+      border: none;
+      border-radius: 12px;
+      color: white;
+      background: linear-gradient(120deg, #607ff5, #9569ec);
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: none;
+      z-index: 90;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .7s, transform .7s;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 800px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        padding: 20px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: inline-block;
+      }
+
+      .about-grid, .skills-grid, .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: 540px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero h1 {
+        letter-spacing: -1.5px;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      .experience-card {
+        flex-direction: column;
+      }
+
+      .nav-content {
+        min-height: 68px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-  <button id="themeToggle">🌙 Dark Mode</button>
+  <nav class="navbar">
+    <div class="container nav-content">
+      <a href="#home" class="logo">Gunja<span>.</span></a>
 
-  <header>
-    <h1>Gunja Kumari</h1>
-    <p>Software Technology Enthusiast</p>
-    <div class="contact">
-      <span>📞 8235541649</span>
-      <span>📧 gk8235541649@gmail.com</span>
-      <span>
-        🌐 
-        <a href="https://github.com/GunjaKumari5535" target="_blank">GitHub</a> |
-        <a href="https://linkedin.com/in/gunja-kumari-0ab611304" target="_blank">LinkedIn</a>
-      </span>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div style="display:flex; gap:9px;">
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">☀️</button>
+        <button class="menu-btn" id="menuToggle" aria-label="Open navigation">☰</button>
+      </div>
     </div>
-  </header>
+  </nav>
 
-  <section class="about">
-    <h2>About Me</h2>
-    <ul>
-      <li><strong>10th:</strong> B.B. Ram High School, 2021</li>
-      <li><strong>12th:</strong> B.B. Ram High School, 2023</li>
-      <li><strong>Currently:</strong> B.Tech in Computer Science Engineering, Centurion University (2023 - present)</li>
-    </ul>
-  </section>
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <div class="availability"><span></span> Open to entry-level opportunities</div>
 
-  <section class="skills">
-    <h2>Skills</h2>
-    <ul>
-      <li>HTML, CSS, JavaScript</li>
-      <li>SQL, Python</li>
-      <li>VS Code, GitHub</li>
-    </ul>
-  </section>
+          <h1>Hi, I'm <span class="gradient-text">Gunja Kumari</span></h1>
+          <h2>Java Backend & Full-Stack Developer</h2>
 
-  <section class="projects">
-    <h2>Projects</h2>
-    <ul>
-      <li><strong>Shifra – Virtual Assistant:</strong> Built using JavaScript, HTML, and CSS.</li>
-      <li><strong>To-Do App:</strong> A task management app with MongoDB and Node.js.</li>
-      <li><strong>Calculator:</strong> Basic calculator using HTML, CSS, JavaScript.</li>
-      <li><strong>Portfolio:</strong> This responsive portfolio site.</li>
-    </ul>
-  </section>
+          <p>
+            I enjoy building practical software applications and solving problems
+            through technology. My interests include Java development, backend
+            engineering, databases, and creating user-friendly web experiences.
+          </p>
 
-  <section class="interest">
-    <h2>Interests</h2>
-    <p>Software Technology domain</p>
-  </section>
+          <div class="buttons">
+            <a href="#projects" class="btn btn-primary">Explore My Work ↗</a>
+            <a href="#contact" class="btn btn-outline">Get In Touch</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Introduction</div>
+          <h2>About Me</h2>
+          <p>A little about my interests, approach, and the work I enjoy.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="card about-text">
+            <p>
+              I'm Gunja Kumari, a technology enthusiast focused on software
+              development. I enjoy learning how applications work, developing
+              useful features, and improving my programming skills through
+              hands-on projects.
+            </p>
+            <p>
+              I am particularly interested in Java, Spring Boot, backend
+              development, databases, and full-stack application development.
+              I believe consistent learning and practical experience are
+              important parts of becoming a better developer.
+            </p>
+          </div>
+
+          <div class="card highlight-card">
+            <h3>What I Focus On</h3>
+            <p>Building useful applications, writing clean code, learning new technologies, and growing as a software developer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">My Toolkit</div>
+          <h2>Technical Skills</h2>
+          <p>Technologies and tools I have worked with in learning and projects.</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="card skill-card">
+            <h3>Programming</h3>
+            <div class="skill-tags">
+              <span>Java</span>
+              <span>Python</span>
+              <span>JavaScript</span>
+              <span>SQL</span>
+            </div>
+          </div>
+
+          <div class="card skill-card">
+            <h3>Development</h3>
+            <div class="skill-tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>React.js</span>
+              <span>Spring Boot</span>
+              <span>REST APIs</span>
+            </div>
+          </div>
+
+          <div class="card skill-card">
+            <h3>Tools & Database</h3>
+            <div class="skill-tags">
+              <span>MySQL</span>
+              <span>Git</span>
+              <span>GitHub</span>
+              <span>VS Code</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Selected Work</div>
+          <h2>Featured Projects</h2>
+          <p>Some of the applications and development work I have explored.</p>
+        </div>
+
+        <div class="projects-grid">
+
+          <article class="card project-card">
+            <div class="project-number">PROJECT 01</div>
+            <h3>VidyaSetu</h3>
+            <p>
+              An educational support platform concept designed to help identify
+              students who need academic support and connect them with guidance
+              and learning resources.
+            </p>
+            <div class="skill-tags">
+              <span>Java</span>
+              <span>Spring Boot</span>
+              <span>React.js</span>
+              <span>MySQL</span>
+            </div>
+            <a class="project-link" href="https://github.com/GunjaKumari5535/VidyaSetu-Academic-Project" target="_blank" rel="noopener noreferrer">View Project ↗</a>
+          </article>
+
+          <article class="card project-card">
+            <div class="project-number">PROJECT 02</div>
+            <h3>To-Do Application</h3>
+            <p>
+              A task management application focused on creating, viewing,
+              updating, and deleting tasks to make everyday task tracking easier.
+            </p>
+            <div class="skill-tags">
+              <span>CRUD</span>
+              <span>Node.js</span>
+              <span>MongoDB</span>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <div class="project-number">PROJECT 03</div>
+            <h3>Shifra – Virtual Assistant</h3>
+            <p>
+              A browser-based virtual assistant project built to explore
+              interactive web interfaces and JavaScript functionality.
+            </p>
+            <div class="skill-tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <div class="project-number">PROJECT 04</div>
+            <h3>Personal Portfolio</h3>
+            <p>
+              A responsive personal website showcasing my technical interests,
+              projects, skills, and professional links.
+            </p>
+            <div class="skill-tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+            </div>
+            <a class="project-link" href="https://github.com/GunjaKumari5535/My-Portfolio" target="_blank" rel="noopener noreferrer">View Repository ↗</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Professional Journey</div>
+          <h2>Experience</h2>
+        </div>
+
+        <div class="card experience-card">
+          <div>
+            <h3>Software Development Intern</h3>
+            <p><strong>Campus Technology</strong></p>
+            <p>
+              Gained practical exposure to software development and worked on
+              application-related tasks, including a To-Do List project.
+            </p>
+          </div>
+          <div class="date">May – July 2025</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div class="eyebrow">Let's Connect</div>
+          <h2>Have an opportunity in mind?</h2>
+          <p>
+            I'm open to connecting with recruiters, developers, and teams
+            working on interesting technology projects.
+          </p>
+
+          <a class="btn btn-primary" href="mailto:gk8235541649@gmail.com">Email Me ↗</a>
+
+          <div class="social-links">
+            <a href="https://github.com/GunjaKumari5535" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://linkedin.com/in/gunja-kumari-0ab611304/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://leetcode.com/u/Gunja_Kumari5535/" target="_blank" rel="noopener noreferrer">LeetCode</a>
+            <a href="https://www.geeksforgeeks.org/profile/gunja3b26/" target="_blank" rel="noopener noreferrer">GeeksforGeeks</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    <p>&copy; 2025 Gunja Kumari</p>
+    <div class="container">
+      © <span id="year"></span> Gunja Kumari. Built with passion and code.
+    </div>
   </footer>
 
-  <button id="scrollTopBtn" title="Go to top">↑</button>
+  <button id="scrollTop" aria-label="Scroll to top">↑</button>
 
-  <script src="script.js"></script>
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    const scrollTop = document.getElementById("scrollTop");
+
+    // Restore saved theme
+    if (localStorage.getItem("portfolio-theme") === "light") {
+      document.body.classList.add("light");
+      themeToggle.textContent = "🌙";
+    }
+
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+
+      const isLight = document.body.classList.contains("light");
+      themeToggle.textContent = isLight ? "🌙" : "☀️";
+
+      localStorage.setItem("portfolio-theme", isLight ? "light" : "dark");
+    });
+
+    // Mobile navigation
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+      menuToggle.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // Scroll to top
+    window.addEventListener("scroll", () => {
+      scrollTop.style.display = window.scrollY > 350 ? "block" : "none";
+    });
+
+    scrollTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Reveal sections on scroll
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".card, .section-heading").forEach(element => {
+      element.classList.add("reveal");
+      observer.observe(element);
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
 </body>
 </html>
