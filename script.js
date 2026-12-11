@@ -1,17 +1,45 @@
-// DARK MODE TOGGLE
-const toggleBtn = document.getElementById('themeToggle');
-toggleBtn.addEventListener('click', () => {
-  document.body.classList.toggle('dark-mode');
-  toggleBtn.textContent = document.body.classList.contains('dark-mode') ? '☀️ Light Mode' : '🌙 Dark Mode';
+const themeToggle = document.getElementById("themeToggle");
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+function setTheme(theme) {
+  document.body.classList.toggle("light", theme === "light");
+  themeToggle.textContent = theme === "light" ? "☾" : "☀";
+  themeToggle.setAttribute("aria-label", theme === "light" ? "Switch to dark theme" : "Switch to light theme");
+}
+
+const savedTheme = localStorage.getItem("gunja-portfolio-theme");
+setTheme(savedTheme || "dark");
+
+themeToggle.addEventListener("click", () => {
+  const nextTheme = document.body.classList.contains("light") ? "dark" : "light";
+  setTheme(nextTheme);
+  localStorage.setItem("gunja-portfolio-theme", nextTheme);
 });
 
-// SCROLL TO TOP BUTTON
-const scrollTopBtn = document.getElementById('scrollTopBtn');
+menuToggle.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuToggle.textContent = isOpen ? "×" : "☰";
+});
 
-window.onscroll = function () {
-  scrollTopBtn.style.display = window.scrollY > 200 ? "block" : "none";
-};
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "☰";
+  });
+});
 
-scrollTopBtn.onclick = function () {
-  window.scrollTo({ top: 0, behavior: "smooth" });
-};
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => observer.observe(element));

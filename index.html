@@ -1,839 +1,171 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b1020" />
-  <meta name="description" content="Gunja Kumari's portfolio – software developer interested in Java, Spring Boot and full-stack development." />
-  <title>Gunja Kumari | Software Developer</title>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Gunja Kumari — Java Backend and Full-Stack Developer. Explore projects, skills, experience and professional profiles.">
+  <title>Gunja Kumari | Developer Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg: #080d1b;
-      --surface: #10182b;
-      --surface-2: #151f35;
-      --text: #f1f5ff;
-      --muted: #a2aec5;
-      --primary: #718cff;
-      --secondary: #9b79ff;
-      --border: rgba(255,255,255,.09);
-      --shadow: 0 18px 55px rgba(0,0,0,.2);
-    }
-
-    body.light {
-      --bg: #f5f7ff;
-      --surface: #ffffff;
-      --surface-2: #edf1ff;
-      --text: #17213a;
-      --muted: #64708a;
-      --primary: #4e68e8;
-      --secondary: #8558e8;
-      --border: rgba(20,35,70,.1);
-      --shadow: 0 18px 55px rgba(30,50,100,.08);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      transition: background .3s, color .3s;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: min(1120px, 90%);
-      margin: auto;
-    }
-
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-content {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .logo {
-      font: 700 1.45rem 'Space Grotesk', sans-serif;
-      letter-spacing: -.7px;
-    }
-
-    .logo span {
-      color: var(--primary);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      font-size: .92rem;
-      transition: color .2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--primary);
-    }
-
-    .theme-btn, .menu-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 9px 13px;
-      cursor: pointer;
-      font: inherit;
-    }
-
-    .menu-btn {
-      display: none;
-    }
-
-    .hero {
-      min-height: 610px;
-      display: flex;
-      align-items: center;
-      padding: 90px 0;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      width: 430px;
-      height: 430px;
-      right: -100px;
-      top: 60px;
-      background: radial-gradient(circle, rgba(113,140,255,.2), transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero-content {
-      max-width: 780px;
-      position: relative;
-    }
-
-    .availability {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 7px 14px;
-      border: 1px solid var(--border);
-      border-radius: 30px;
-      color: var(--muted);
-      font-size: .85rem;
-      margin-bottom: 25px;
-      background: var(--surface);
-    }
-
-    .availability span {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #42d99a;
-      box-shadow: 0 0 12px #42d99a;
-    }
-
-    h1, h2, h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      line-height: 1.2;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.8rem, 7vw, 5.4rem);
-      letter-spacing: -3px;
-      margin-bottom: 16px;
-    }
-
-    .gradient-text {
-      background: linear-gradient(100deg, var(--primary), var(--secondary));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero h2 {
-      font-size: clamp(1.2rem, 3vw, 1.8rem);
-      color: var(--muted);
-      font-weight: 500;
-      margin-bottom: 22px;
-    }
-
-    .hero p {
-      max-width: 650px;
-      color: var(--muted);
-      font-size: 1.05rem;
-      margin-bottom: 30px;
-    }
-
-    .buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 22px;
-      border-radius: 10px;
-      font-weight: 600;
-      transition: transform .2s, opacity .2s;
-    }
-
-    .btn:hover {
-      transform: translateY(-3px);
-      opacity: .9;
-    }
-
-    .btn-primary {
-      color: white;
-      background: linear-gradient(110deg, #607ff5, #9569ec);
-      box-shadow: 0 8px 25px rgba(105,125,245,.22);
-    }
-
-    .btn-outline {
-      border: 1px solid var(--border);
-      color: var(--text);
-      background: var(--surface);
-    }
-
-    section {
-      padding: 85px 0;
-      scroll-margin-top: 75px;
-    }
-
-    .section-heading {
-      margin-bottom: 38px;
-    }
-
-    .eyebrow {
-      color: var(--primary);
-      text-transform: uppercase;
-      font-size: .78rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      margin-bottom: 10px;
-    }
-
-    .section-heading h2 {
-      font-size: clamp(2rem, 4vw, 2.8rem);
-      letter-spacing: -1px;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      margin-top: 12px;
-      max-width: 620px;
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap: 25px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px;
-      box-shadow: var(--shadow);
-    }
-
-    .about-text p {
-      color: var(--muted);
-      margin-bottom: 15px;
-    }
-
-    .about-text p:last-child {
-      margin-bottom: 0;
-    }
-
-    .highlight-card {
-      background: linear-gradient(145deg, rgba(113,140,255,.14), rgba(155,121,255,.08));
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .highlight-card h3 {
-      font-size: 1.35rem;
-      margin-bottom: 12px;
-    }
-
-    .highlight-card p {
-      color: var(--muted);
-    }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .skill-card h3 {
-      font-size: 1.1rem;
-      margin-bottom: 18px;
-    }
-
-    .skill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-    }
-
-    .skill-tags span {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: .85rem;
-    }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
-    }
-
-    .project-card {
-      transition: transform .25s, border-color .25s;
-    }
-
-    .project-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(113,140,255,.55);
-    }
-
-    .project-number {
-      color: var(--primary);
-      font: 700 .9rem 'Space Grotesk', sans-serif;
-      margin-bottom: 18px;
-    }
-
-    .project-card h3 {
-      font-size: 1.35rem;
-      margin-bottom: 12px;
-    }
-
-    .project-card p {
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-
-    .project-link {
-      color: var(--primary);
-      font-weight: 600;
-      display: inline-block;
-      margin-top: 18px;
-    }
-
-    .project-link:hover {
-      text-decoration: underline;
-    }
-
-    .experience-card {
-      display: flex;
-      justify-content: space-between;
-      gap: 25px;
-      align-items: flex-start;
-    }
-
-    .experience-card h3 {
-      margin-bottom: 8px;
-    }
-
-    .experience-card p {
-      color: var(--muted);
-    }
-
-    .date {
-      color: var(--primary);
-      white-space: nowrap;
-      font-size: .9rem;
-      font-weight: 600;
-    }
-
-    .contact-box {
-      text-align: center;
-      padding: 55px 25px;
-      background: linear-gradient(135deg, rgba(113,140,255,.13), rgba(155,121,255,.1));
-      border: 1px solid var(--border);
-      border-radius: 20px;
-    }
-
-    .contact-box h2 {
-      font-size: clamp(2rem, 5vw, 3rem);
-      margin-bottom: 15px;
-    }
-
-    .contact-box p {
-      color: var(--muted);
-      margin: 0 auto 25px;
-      max-width: 550px;
-    }
-
-    .social-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 28px;
-    }
-
-    .social-links a {
-      color: var(--muted);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      border-radius: 9px;
-      padding: 9px 15px;
-      font-size: .9rem;
-      transition: color .2s, border-color .2s;
-    }
-
-    .social-links a:hover {
-      color: var(--primary);
-      border-color: var(--primary);
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 25px 0;
-      color: var(--muted);
-      text-align: center;
-      font-size: .88rem;
-    }
-
-    #scrollTop {
-      position: fixed;
-      right: 25px;
-      bottom: 25px;
-      width: 45px;
-      height: 45px;
-      border: none;
-      border-radius: 12px;
-      color: white;
-      background: linear-gradient(120deg, #607ff5, #9569ec);
-      font-size: 1.3rem;
-      cursor: pointer;
-      display: none;
-      z-index: 90;
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity .7s, transform .7s;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (max-width: 800px) {
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 76px;
-        left: 0;
-        width: 100%;
-        padding: 20px 5%;
-        flex-direction: column;
-        align-items: flex-start;
-        background: var(--surface);
-        border-bottom: 1px solid var(--border);
-      }
-
-      .nav-links.open {
-        display: flex;
-      }
-
-      .menu-btn {
-        display: inline-block;
-      }
-
-      .about-grid, .skills-grid, .projects-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        min-height: 540px;
-      }
-    }
-
-    @media (max-width: 520px) {
-      .hero h1 {
-        letter-spacing: -1.5px;
-      }
-
-      section {
-        padding: 65px 0;
-      }
-
-      .card {
-        padding: 22px;
-      }
-
-      .experience-card {
-        flex-direction: column;
-      }
-
-      .nav-content {
-        min-height: 68px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-        animation-duration: .01ms !important;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-  <nav class="navbar">
-    <div class="container nav-content">
-      <a href="#home" class="logo">Gunja<span>.</span></a>
-
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-
-      <div style="display:flex; gap:9px;">
-        <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">☀️</button>
-        <button class="menu-btn" id="menuToggle" aria-label="Open navigation">☰</button>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home">GK<span>.</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+        <a href="#experience">Experience</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a>
       </div>
-    </div>
-  </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch color theme">☀</button>
+    </nav>
+  </header>
 
   <main>
-    <section class="hero" id="home">
-      <div class="container">
-        <div class="hero-content">
-          <div class="availability"><span></span> Open to entry-level opportunities</div>
-
-          <h1>Hi, I'm <span class="gradient-text">Gunja Kumari</span></h1>
-          <h2>Java Backend & Full-Stack Developer</h2>
-
-          <p>
-            I enjoy building practical software applications and solving problems
-            through technology. My interests include Java development, backend
-            engineering, databases, and creating user-friendly web experiences.
-          </p>
-
-          <div class="buttons">
-            <a href="#projects" class="btn btn-primary">Explore My Work ↗</a>
-            <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="availability"><span class="pulse"></span> Open to entry-level opportunities</div>
+          <p class="eyebrow">HELLO, I'M</p>
+          <h1>Gunja <span class="gradient-text">Kumari</span></h1>
+          <h2>Java Backend <span class="muted">&</span> Full-Stack Developer</h2>
+          <p class="hero-description">I enjoy turning ideas into useful applications, learning how systems work, and building reliable software with Java and modern web technologies.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">Explore my work <span>↗</span></a>
+            <a class="button button-ghost" href="mailto:gk8235541649@gmail.com">Contact me</a>
+          </div>
+          <div class="quick-links">
+            <a href="https://github.com/GunjaKumari5535" target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/gunja-kumari-0ab611304/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a href="https://leetcode.com/u/Gunja_Kumari5535/" target="_blank" rel="noreferrer">LeetCode ↗</a>
           </div>
         </div>
+        <div class="hero-visual reveal">
+          <div class="photo-frame">
+            <div class="photo-glow"></div>
+            <img src="assets/gunja-profile.jpg" alt="Portrait of Gunja Kumari" class="profile-photo">
+            <div class="photo-caption"><span class="caption-dot"></span><div><strong>Gunja Kumari</strong><small>Developer • Lifelong learner</small></div></div>
+          </div>
+          <div class="floating-chip chip-top"><span>✦</span> Building & learning</div>
+          <div class="floating-chip chip-bottom"><span>⌘</span> Java · Spring · Web</div>
+        </div>
       </div>
+      <a class="scroll-hint" href="#about">SCROLL TO EXPLORE <span>↓</span></a>
     </section>
 
-    <section id="about">
+    <section class="section" id="about">
       <div class="container">
-        <div class="section-heading">
-          <div class="eyebrow">Introduction</div>
-          <h2>About Me</h2>
-          <p>A little about my interests, approach, and the work I enjoy.</p>
-        </div>
-
+        <div class="section-heading reveal"><p class="eyebrow">A LITTLE ABOUT ME</p><h2>Curious by nature.<br><span class="gradient-text">Focused on building.</span></h2></div>
         <div class="about-grid">
-          <div class="card about-text">
-            <p>
-              I'm Gunja Kumari, a technology enthusiast focused on software
-              development. I enjoy learning how applications work, developing
-              useful features, and improving my programming skills through
-              hands-on projects.
-            </p>
-            <p>
-              I am particularly interested in Java, Spring Boot, backend
-              development, databases, and full-stack application development.
-              I believe consistent learning and practical experience are
-              important parts of becoming a better developer.
-            </p>
-          </div>
-
-          <div class="card highlight-card">
-            <h3>What I Focus On</h3>
-            <p>Building useful applications, writing clean code, learning new technologies, and growing as a software developer.</p>
-          </div>
+          <article class="glass-card about-card reveal">
+            <p>I’m Gunja Kumari, a developer interested in backend engineering and full-stack application development. I like learning by building projects, understanding the logic behind features, and improving my code through practice.</p>
+            <p>My current learning focus includes Java, Spring Boot, REST APIs, databases, and frontend development. I value consistency, practical problem-solving, and clear communication.</p>
+          </article>
+          <aside class="glass-card focus-card reveal">
+            <span class="focus-icon">✧</span><h3>What I’m working towards</h3>
+            <p>Growing into a strong software developer by strengthening my Java fundamentals, backend skills, and ability to build complete applications.</p>
+            <div class="focus-line"><span>Current focus</span><strong>Java · Spring Boot</strong></div>
+          </aside>
         </div>
       </div>
     </section>
 
-    <section id="skills">
+    <section class="section section-alt" id="skills">
       <div class="container">
-        <div class="section-heading">
-          <div class="eyebrow">My Toolkit</div>
-          <h2>Technical Skills</h2>
-          <p>Technologies and tools I have worked with in learning and projects.</p>
-        </div>
-
+        <div class="section-heading reveal"><p class="eyebrow">MY TOOLKIT</p><h2>Skills & technologies</h2><p class="section-intro">Technologies I have studied and used in learning or project work.</p></div>
         <div class="skills-grid">
-          <div class="card skill-card">
-            <h3>Programming</h3>
-            <div class="skill-tags">
-              <span>Java</span>
-              <span>Python</span>
-              <span>JavaScript</span>
-              <span>SQL</span>
-            </div>
-          </div>
-
-          <div class="card skill-card">
-            <h3>Development</h3>
-            <div class="skill-tags">
-              <span>HTML</span>
-              <span>CSS</span>
-              <span>React.js</span>
-              <span>Spring Boot</span>
-              <span>REST APIs</span>
-            </div>
-          </div>
-
-          <div class="card skill-card">
-            <h3>Tools & Database</h3>
-            <div class="skill-tags">
-              <span>MySQL</span>
-              <span>Git</span>
-              <span>GitHub</span>
-              <span>VS Code</span>
-            </div>
-          </div>
+          <article class="glass-card skill-card reveal"><div class="skill-icon">01</div><h3>Programming</h3><div class="tags"><span>Java</span><span>JavaScript</span><span>Python</span><span>SQL</span></div></article>
+          <article class="glass-card skill-card reveal"><div class="skill-icon">02</div><h3>Backend & APIs</h3><div class="tags"><span>Spring Boot</span><span>Spring Security</span><span>REST APIs</span><span>Spring Data JPA</span></div></article>
+          <article class="glass-card skill-card reveal"><div class="skill-icon">03</div><h3>Frontend</h3><div class="tags"><span>HTML</span><span>CSS</span><span>React.js</span></div></article>
+          <article class="glass-card skill-card reveal"><div class="skill-icon">04</div><h3>Database & tools</h3><div class="tags"><span>MySQL</span><span>Git</span><span>GitHub</span><span>VS Code</span></div></article>
         </div>
       </div>
     </section>
 
-    <section id="projects">
+    <section class="section" id="projects">
       <div class="container">
-        <div class="section-heading">
-          <div class="eyebrow">Selected Work</div>
-          <h2>Featured Projects</h2>
-          <p>Some of the applications and development work I have explored.</p>
-        </div>
-
+        <div class="section-heading reveal"><p class="eyebrow">SELECTED WORK</p><h2>Projects I’ve worked on</h2><p class="section-intro">A selection of practical work that reflects my learning and development interests.</p></div>
         <div class="projects-grid">
-
-          <article class="card project-card">
-            <div class="project-number">PROJECT 01</div>
+          <article class="glass-card project-card featured reveal">
+            <div class="project-top"><span class="project-index">01 / FEATURED</span><span class="project-mark">↗</span></div>
+            <div class="project-art vidya-art"><span>V</span><i>VIDYASETU</i></div>
             <h3>VidyaSetu</h3>
-            <p>
-              An educational support platform concept designed to help identify
-              students who need academic support and connect them with guidance
-              and learning resources.
-            </p>
-            <div class="skill-tags">
-              <span>Java</span>
-              <span>Spring Boot</span>
-              <span>React.js</span>
-              <span>MySQL</span>
-            </div>
-            <a class="project-link" href="https://github.com/GunjaKumari5535/VidyaSetu-Academic-Project" target="_blank" rel="noopener noreferrer">View Project ↗</a>
+            <p>An academic support platform concept focused on identifying students who may need help and connecting them with learning support and guidance.</p>
+            <div class="tags"><span>Java</span><span>Spring Boot</span><span>React.js</span><span>MySQL</span><span>JWT</span></div>
+            <a class="text-link" href="https://github.com/GunjaKumari5535/VidyaSetu-Academic-Project" target="_blank" rel="noreferrer">View source code <span>↗</span></a>
           </article>
-
-          <article class="card project-card">
-            <div class="project-number">PROJECT 02</div>
-            <h3>To-Do Application</h3>
-            <p>
-              A task management application focused on creating, viewing,
-              updating, and deleting tasks to make everyday task tracking easier.
-            </p>
-            <div class="skill-tags">
-              <span>CRUD</span>
-              <span>Node.js</span>
-              <span>MongoDB</span>
-            </div>
+          <article class="glass-card project-card reveal">
+            <div class="project-top"><span class="project-index">02 / WEB APP</span><span class="project-mark">⌁</span></div>
+            <div class="project-art todo-art"><span>✓</span><i>TO-DO</i></div>
+            <h3>To-Do List Application</h3>
+            <p>A task management application focused on core CRUD operations to create, view, update, and delete tasks.</p>
+            <div class="tags"><span>CRUD</span><span>Node.js</span><span>MongoDB</span></div>
           </article>
-
-          <article class="card project-card">
-            <div class="project-number">PROJECT 03</div>
+          <article class="glass-card project-card reveal">
+            <div class="project-top"><span class="project-index">03 / JAVASCRIPT</span><span class="project-mark">✧</span></div>
+            <div class="project-art shifra-art"><span>✦</span><i>SHIFRA</i></div>
             <h3>Shifra – Virtual Assistant</h3>
-            <p>
-              A browser-based virtual assistant project built to explore
-              interactive web interfaces and JavaScript functionality.
-            </p>
-            <div class="skill-tags">
-              <span>HTML</span>
-              <span>CSS</span>
-              <span>JavaScript</span>
-            </div>
+            <p>A browser-based virtual assistant project built to explore interactive web interfaces using JavaScript.</p>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
           </article>
-
-          <article class="card project-card">
-            <div class="project-number">PROJECT 04</div>
+          <article class="glass-card project-card reveal">
+            <div class="project-top"><span class="project-index">04 / PERSONAL</span><span class="project-mark">⌘</span></div>
+            <div class="project-art portfolio-art"><span>GK.</span><i>PORTFOLIO</i></div>
             <h3>Personal Portfolio</h3>
-            <p>
-              A responsive personal website showcasing my technical interests,
-              projects, skills, and professional links.
-            </p>
-            <div class="skill-tags">
-              <span>HTML</span>
-              <span>CSS</span>
-              <span>JavaScript</span>
-            </div>
-            <a class="project-link" href="https://github.com/GunjaKumari5535/My-Portfolio" target="_blank" rel="noopener noreferrer">View Repository ↗</a>
+            <p>A responsive portfolio website to present my skills, projects, experience, certifications, and professional links.</p>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+            <a class="text-link" href="https://github.com/GunjaKumari5535/My-Portfolio" target="_blank" rel="noreferrer">View repository <span>↗</span></a>
           </article>
-
         </div>
+        <p class="small-note">Project descriptions are concise summaries. Please verify each technology and feature against your final project before publishing.</p>
       </div>
     </section>
 
-    <section id="experience">
+    <section class="section section-alt" id="experience">
       <div class="container">
-        <div class="section-heading">
-          <div class="eyebrow">Professional Journey</div>
-          <h2>Experience</h2>
-        </div>
-
-        <div class="card experience-card">
-          <div>
+        <div class="section-heading reveal"><p class="eyebrow">WHERE I’VE LEARNED</p><h2>Experience</h2></div>
+        <article class="glass-card experience-card reveal">
+          <div class="timeline-mark"></div>
+          <div class="experience-content"><div class="experience-meta"><span class="company-label">CAMPUS TECHNOLOGY</span><span class="date-label">May – July 2025</span></div>
             <h3>Software Development Intern</h3>
-            <p><strong>Campus Technology</strong></p>
-            <p>
-              Gained practical exposure to software development and worked on
-              application-related tasks, including a To-Do List project.
-            </p>
+            <p>Gained practical exposure to software development and worked on application-related tasks, including a To-Do List project. This experience helped me connect programming concepts with practical implementation.</p>
           </div>
-          <div class="date">May – July 2025</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="certifications">
+      <div class="container">
+        <div class="section-heading reveal"><p class="eyebrow">CONTINUOUS LEARNING</p><h2>Certifications & learning</h2><p class="section-intro">Professional learning, technical courses, and certificates collected along the way.</p></div>
+        <div class="cert-layout">
+          <article class="glass-card cert-card reveal"><span class="cert-symbol">✦</span><div><h3>Technical certifications</h3><p>Explore my certificate collection, including technical learning and course achievements.</p><a class="text-link" href="https://github.com/GunjaKumari5535/My-Certificates" target="_blank" rel="noreferrer">View certificate repository ↗</a></div></article>
+          <article class="glass-card cert-card reveal"><span class="cert-symbol">⌘</span><div><h3>Problem solving practice</h3><p>Follow my coding practice and problem-solving progress on competitive programming platforms.</p><a class="text-link" href="https://leetcode.com/u/Gunja_Kumari5535/" target="_blank" rel="noreferrer">LeetCode profile ↗</a></div></article>
         </div>
       </div>
     </section>
 
-    <section id="contact">
+    <section class="section contact-section" id="contact">
       <div class="container">
-        <div class="contact-box">
-          <div class="eyebrow">Let's Connect</div>
-          <h2>Have an opportunity in mind?</h2>
-          <p>
-            I'm open to connecting with recruiters, developers, and teams
-            working on interesting technology projects.
-          </p>
-
-          <a class="btn btn-primary" href="mailto:gk8235541649@gmail.com">Email Me ↗</a>
-
-          <div class="social-links">
-            <a href="https://github.com/GunjaKumari5535" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://linkedin.com/in/gunja-kumari-0ab611304/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="https://leetcode.com/u/Gunja_Kumari5535/" target="_blank" rel="noopener noreferrer">LeetCode</a>
-            <a href="https://www.geeksforgeeks.org/profile/gunja3b26/" target="_blank" rel="noopener noreferrer">GeeksforGeeks</a>
+        <div class="contact-panel reveal">
+          <p class="eyebrow">LET’S CONNECT</p><h2>Have a role or project<br><span class="gradient-text">in mind?</span></h2>
+          <p>I’m happy to connect with recruiters, developers, and teams working on meaningful technology.</p>
+          <a class="button button-primary" href="mailto:gk8235541649@gmail.com">Say hello <span>↗</span></a>
+          <div class="contact-links">
+            <a href="mailto:gk8235541649@gmail.com">gk8235541649@gmail.com</a>
+            <a href="https://github.com/GunjaKumari5535" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/gunja-kumari-0ab611304/" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href="https://www.geeksforgeeks.org/profile/gunja3b26/" target="_blank" rel="noreferrer">GeeksforGeeks</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container">
-      © <span id="year"></span> Gunja Kumari. Built with passion and code.
-    </div>
-  </footer>
-
-  <button id="scrollTop" aria-label="Scroll to top">↑</button>
-
-  <script>
-    const themeToggle = document.getElementById("themeToggle");
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
-    const scrollTop = document.getElementById("scrollTop");
-
-    // Restore saved theme
-    if (localStorage.getItem("portfolio-theme") === "light") {
-      document.body.classList.add("light");
-      themeToggle.textContent = "🌙";
-    }
-
-    themeToggle.addEventListener("click", () => {
-      document.body.classList.toggle("light");
-
-      const isLight = document.body.classList.contains("light");
-      themeToggle.textContent = isLight ? "🌙" : "☀️";
-
-      localStorage.setItem("portfolio-theme", isLight ? "light" : "dark");
-    });
-
-    // Mobile navigation
-    menuToggle.addEventListener("click", () => {
-      navLinks.classList.toggle("open");
-      menuToggle.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
-    });
-
-    navLinks.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuToggle.textContent = "☰";
-      });
-    });
-
-    // Scroll to top
-    window.addEventListener("scroll", () => {
-      scrollTop.style.display = window.scrollY > 350 ? "block" : "none";
-    });
-
-    scrollTop.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    // Reveal sections on scroll
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll(".card, .section-heading").forEach(element => {
-      element.classList.add("reveal");
-      observer.observe(element);
-    });
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
-
+  <footer><div class="container footer-inner"><a class="brand" href="#home">GK<span>.</span></a><p>Designed & built by Gunja Kumari · <span id="year"></span></p><a href="#home" class="back-top">Back to top ↑</a></div></footer>
+  <script src="script.js"></script>
 </body>
 </html>
